@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#contact">Contact</a>
+        <a href="help.html" target="_blank">Help</a>
+    </nav>
+    <main>
+        <section id="home">
+            <div id="welcomeBanner">
+                <h1>Welcome to the Community Portal</h1>
+                <p class="highlight">
+                    Enjoy local events and activities!
+                </p>
+                <p>Special Offer:<span style="color:red; font-weight:bold;">Free entry for first 50
+                        registrations!</span></p>
+            </div>
+        </section>
+        <section id="events">
+            <h2>Past Community Events</h2>
+            <table border="1">
+                <tr>
+                    <td>
+                        <img src="https://via.placeholder.com/200" alt="Music Event" title="Music Festival"
+                            class="event-image" ondblclick="enlargeImage(this)"><br>
+                        <caption>Music Festival</caption>
+                    </td>
+                    <td>
+                        <img src="https://via.placeholder.com/200" alt="Food Fair" title="Food Fair" class="event-image"
+                            ondblclick="enlargeImage(this)">
+                        <br>
+                        <caption>Food Fair</caption>
+                    </td>
+                    <td>
+                        <img src="https://via.placeholder.com/200" alt="Marathon" title="City Marathon"
+                            class="event-image" ondblclick="enlargeImage(this)"><br>
+                        <caption>City Marathon</caption>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="https://via.placeholder.com/200" alt="Art Show" title="Art Show" class="event-image"
+                            ondblclick="enlargeImage(this)"><br>
+                        <caption>Art Show</caption>
+                    </td>
+                    <td>
+                        <img src="https://via.placeholder.com/200" alt="Book Fair" title="Book Fair" class="event-image"
+                            ondblclick="enlargeImage(this)"><br>
+                        <caption>Book Fair</caption>
+                    </td>
+                    <td>
+                        <img src="https://via.placeholder.com/200" alt="Community Meet" title="Community Meet"
+                            class="event-image" ondblclick="enlargeImage(this)"><br>
+                        <caption>Community Meet</caption>
+                    </td>
+                </tr>
+            </table>
+        </section>
+        <section id="contact">
+            <h2>Event Registration</h2>
+            <form id="registrationForm">
+                Name:<input type="text" placeholder="Enter your name" required autofocus>
+                Email:<input type="email" placeholder="Enter your email" required>
+                Phone:<input type="text" id="phone" placeholder="10 digit phone number" onblur="validatePhone()">
+                Event Date:<input type="date" required>
+                Event Type:
+                <select id="eventType" onchange="showFee()">
+                    <option value="">Select Event</option>
+                    <option value="Music">Music</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Workshop">Workshop</option>
+                </select>
+                <p id="feeDisplay"></p>
+                <label>Feedback Message:</label>
+                <textarea id="feedback" placeholder="Write your feedback" onkeyup="countCharacters()"></textarea>
+                <p>Character Count: <span id="charCount">0</span></p>
+                <button type="submit" onclick="showConfirmation()"> Register</button>
+                <output id="outputMessage"></output>
+            </form>
+            <br>
+            <button onclick="clearPreferences()">
+                Clear Preferences
+            </button>
+        </section>
+        <section>
+            <h2>Event Promo Video</h2>
+            <video width="400" controls oncanplay="videoReady()">
+                <source src="sample-video.mp4" type="video/mp4">
+            </video>
+            <p id="videoMessage"></p>
+        </section>
+        <section>
+            <h2>Find Nearby Events</h2>
+            <button onclick="findLocation()">
+                Find Nearby Events
+            </button>
+            <p id="locationResult"></p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 Local Community Event Portal</p>
+    </footer>
+    <script>
+        const eventType = document.getElementById("eventType");
+        window.onload = function () {
+            const savedEvent = localStorage.getItem("preferredEvent");
+            if (savedEvent) {
+                eventType.value = savedEvent;
+            }
+        };
+        eventType.addEventListener("change", function () {
+            localStorage.setItem("preferredEvent", eventType.value);
+        });
+        function validatePhone() {
+            const phone = document.getElementById("phone").value;
+            const phonePattern = /^[0-9]{10}$/;
+            if (!phonePattern.test(phone)) {
+                alert("Please enter a valid 10 digit phone number");
+            }
+        }
+        function showFee() {
+            const selected = eventType.value;
+            let fee = "";
+            if (selected === "Music") {
+                fee = "Fee: ₹100";
+            }
+            else if (selected === "Sports") {
+                fee = "Fee: ₹150";
+            }
+            else if (selected === "Workshop") {
+                fee = "Fee: ₹200";
+            }
+            document.getElementById("feeDisplay").innerHTML = fee;
+        }
+        function showConfirmation() {
+            document.getElementById("outputMessage").value =
+                "Registration Submitted Successfully!";
+        }
+        function enlargeImage(img) {
+            if (img.style.transform === "scale(1.5)") {
+                img.style.transform = "scale(1)";
+            }
+            else {
+                img.style.transform = "scale(1.5)";
+            }
+        }
+        function countCharacters() {
+            const text =document.getElementById("feedback").value;
+            document.getElementById("charCount").innerHTML =
+                text.length;
+        }
+        function videoReady() {
+            document.getElementById("videoMessage").innerHTML =
+                "Video ready to play";
+        }
+        window.onbeforeunload = function () {
+
+            return "Your form is not fully submitted!";
+        };
+        function clearPreferences() {
+            localStorage.clear();
+            sessionStorage.clear();
+            alert("Preferences Cleared");
+        }
+        function findLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function (position) {
+                        document.getElementById("locationResult").innerHTML = "Latitude: " + position.coords.latitude + "<br>Longitude: " + position.coords.longitude;
+                    },
+                    function (error) {
+                        switch (error.code) {
+                            case error.PERMISSION_DENIED:
+                                alert("Permission denied");
+                                break;
+                            case error.TIMEOUT:
+                                alert("Location request timed out");
+                                break;
+                            default:
+                                alert("Error occurred");
+                        }
+                    },
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 5000
+                    }
+                );
+            }
+            else {
+                alert("Geolocation not supported");
+            }
+        }
+        console.log("Portal Loaded Successfully");
+    </script>
+</body>
+
+</html>
