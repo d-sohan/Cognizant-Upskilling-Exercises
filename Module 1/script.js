@@ -46,7 +46,7 @@ catch (error) {
 }
 // Exercise 4 : Functions & Closures
 function addEvent(name, category, seats) {
-    events.push({id: events.length + 1,name,category,seats});
+    events.push({ id: events.length + 1, name, category, seats });
 }
 function registerUser(eventId) {
     let event = events.find(e => e.id === eventId);
@@ -85,13 +85,13 @@ console.log(
     Object.entries(e1)
 );
 // Exercise 6 : Arrays
-events.push({id: 4,name: "Food Festival",category: "Food",seats: 40});
+events.push({ id: 4, name: "Food Festival", category: "Food", seats: 40 });
 let musicEvents =
     events.filter(
         event => event.category === "Music"
     );
 console.log(musicEvents);
-let displayCards =events.map(event => `Event : ${event.name}`);
+let displayCards = events.map(event => `Event : ${event.name}`);
 console.log(displayCards);
 // Exercise 7 : DOM Manipulation
 function loadEvents() {
@@ -101,8 +101,8 @@ function loadEvents() {
         );
     container.innerHTML = "";
     events.forEach(event => {
-        let card =document.createElement("div");
-        card.className ="event-card";
+        let card = document.createElement("div");
+        card.className = "event-card";
         card.innerHTML = `<h3>${event.name}</h3><p>Category: ${event.category}</p><p>Seats:${event.seats}</p>
         <button onclick="registerAndUpdate(${event.id})">Register</button>`;
         container.appendChild(card);
@@ -114,39 +114,40 @@ function registerAndUpdate(id) {
 }
 // Exercise 8 : Event Handling
 function filterCategory() {
-    let category =document.getElementById("categoryFilter").value;
+    let category = document.getElementById("categoryFilter").value;
     if (category === "All") {
         loadEvents();
         return;
     }
-    let filtered =filterEventsByCategory(category);
-    let container =document.getElementById("eventsContainer");
+    let filtered = filterEventsByCategory(category);
+    let container = document.getElementById("eventsContainer");
     container.innerHTML = "";
-    filtered.forEach(event => {container.innerHTML += `<div class='event-card'><h3>${event.name}</h3></div>`;
+    filtered.forEach(event => {
+        container.innerHTML += `<div class='event-card'><h3>${event.name}</h3></div>`;
     });
 }
-document.getElementById("searchBox").addEventListener("keydown",function () {
-            console.log("Searching...");
-        });
+document.getElementById("searchBox").addEventListener("keydown", function () {
+    console.log("Searching...");
+});
 
 
 // Exercise 9 : Async JS
 
 function fetchEventsPromise() {
     return new Promise((resolve, reject) => {
-            setTimeout(() => {
-                resolve(events);
-            }, 2000);
-        });
+        setTimeout(() => {
+            resolve(events);
+        }, 2000);
+    });
 }
 fetchEventsPromise().then(data => {
-        console.log("Promise Data",data);
-    })
-    .catch(error => {console.log(error);});
+    console.log("Promise Data", data);
+})
+    .catch(error => { console.log(error); });
 async function fetchEventsAsync() {
     try {
-        let data =await fetchEventsPromise();
-        console.log("Async Data",data);
+        let data = await fetchEventsPromise();
+        console.log("Async Data", data);
     }
     catch (error) {
         console.log(error);
@@ -162,25 +163,25 @@ function greet(
     console.log(`Hello ${name}`);
 }
 greet();
-const {name,category} = events[0];
-console.log(name,category);
-let clonedEvents =[ ...events];
+const { name, category } = events[0];
+console.log(name, category);
+let clonedEvents = [...events];
 console.log(clonedEvents);
 
 // Exercise 11 : Forms
 
-document.getElementById("registerForm").addEventListener("submit",function (event) {
-            event.preventDefault();
-            let form =event.target;
-            let username =form.elements["username"].value;
-            let email =form.elements["email"].value;
-            if (username === "" ||email === "") {
-                document.getElementById("message").innerText ="Fill all fields";
-                return;
-            }
-            document.getElementById("message").innerText ="Registration Successful";
-        }
-    );
+document.getElementById("registerForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    let form = event.target;
+    let username = form.elements["username"].value;
+    let email = form.elements["email"].value;
+    if (username === "" || email === "") {
+        document.getElementById("message").innerText = "Fill all fields";
+        return;
+    }
+    document.getElementById("message").innerText = "Registration Successful";
+}
+);
 
 // Exercise 12 : Fetch API
 
@@ -202,9 +203,9 @@ function sendRegistration() {
             )
         }
     )
-        .then(response =>response.json())
-        .then(data =>console.log(data))
-        .catch(error =>console.log(error));
+        .then(response => response.json())
+        .then(data => console.log(data))
+        .catch(error => console.log(error));
 }
 
 // Exercise 13 : Debugging
@@ -217,4 +218,4 @@ $("#registerBtn")
         $(".event-card").fadeOut(500).fadeIn(500);
     });
 console.log("Framework Benefit:");
-console.log("React/Vue provide reusable components and easier state management.");
+console.log("React provide reusable components and easier state management.");
